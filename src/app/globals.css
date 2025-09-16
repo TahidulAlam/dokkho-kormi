@@ -1,15 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #F9FAFB;
   --foreground: #171717;
+  --primary: #3CA200;
+  --secondary: #007B08;
+  --strok: #DAE7DB;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-strok: var(--strok);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-solaimanilipiNormal: var(--font-solaimanilipi_normal);
+  --font-solaimanilipiBold: var(--font-solaimanilipi_BOLD);
 }
 
 @media (prefers-color-scheme: dark) {
