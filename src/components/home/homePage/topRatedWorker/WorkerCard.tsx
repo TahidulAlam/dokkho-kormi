@@ -2,67 +2,76 @@ import Image from "next/image";
 import React from "react";
 import { GoArrowUpRight } from "react-icons/go";
 
-export interface WorkerCardProps {
-  worker: {
-    id: number;
-    name: string;
-    role?: string;
-    image?: string;
-    rating?: string; // rating as string, e.g., "4.2"
-    experience?: string;
-    total_work?: string;
-    location?: string;
-  };
+export interface Worker {
+  id: number;
+  name: string;
+  role?: string;
+  image?: string;
+  rating?: string;
+  experience?: string;
+  total_work?: string;
+  location?: string;
 }
 
+export interface WorkerCardProps {
+  worker: Worker;
+}
 const WorkerCard: React.FC<WorkerCardProps> = ({ worker }) => {
-  // Convert rating to number
   const rating = worker.rating ? parseFloat(worker.rating) : 0;
 
-  // Create an array of 5 items for stars
   const stars = Array.from({ length: 5 }, (_, index) => {
     if (rating >= index + 1) {
-      return "full"; // full star
+      return "full";
     } else if (rating > index && rating < index + 1) {
-      return "half"; // half star (optional)
+      return "half";
     } else {
-      return "empty"; // empty star
+      return "empty";
     }
   });
 
   return (
-    <div className="bg-white rounded-xl p-4 border border-secondary bg w-[305px] h-[364px] flex flex-col items-center justify-between text-center">
+    <div className="bg-white rounded-xl lg:p-4 p-2 border border-sectionBGhover lg:w-[305px] lg:h-[364px] w-[170px] h-48 flex flex-col items-center justify-between text-center ml-1.5 lg:ml-0">
       {/* Worker Image */}
-      <div className="flex gap-3">
-        {worker?.image ? (
-          <Image
-            src={worker.image}
-            alt={worker.name}
-            width={140}
-            height={140}
-            className="object-cover mb-3"
-          />
-        ) : (
-          <div className="w-24 h-24 bg-gray-300 mb-3 flex items-center justify-center rounded-full">
-            No Image
-          </div>
-        )}
-        <div className="flex flex-col items-start">
-          <h3 className="text-lg font-semibold">{worker.name}</h3>
-          {worker.role && (
-            <p className="text-sm text-gray-500">{worker.role}</p>
+      <div className="flex items-start w-full gap-3">
+        <div className="">
+          {worker?.image ? (
+            <div className="relative w-14 h-14 sm:w-20 sm:h-20 md:w-[140px] md:h-[140px]">
+              <Image
+                src={worker.image}
+                alt={worker.name}
+                fill
+                className="object-cover rounded-md mb-3"
+              />
+            </div>
+          ) : (
+            <div className="w-24 h-24 bg-gray-300 mb-3 flex items-center justify-center rounded-full">
+              No Image
+            </div>
           )}
-          <div className="flex mt-2">
-            {stars.map((star, index) => (
-              <span key={index} className="text-yellow-500">
-                {star === "full" ? "★" : "☆"}
-              </span>
-            ))}
-            {worker.rating && (
-              <span className="text-gray-500 ml-2 text-sm">
-                ({worker.rating})
-              </span>
-            )}
+        </div>
+        <div className="flex flex-col items-start ">
+          <h3 className="lg:text-lg text-[16px]  font-semibold">
+            {worker.name}
+          </h3>
+          {worker.role && (
+            <p className="lg:text-[16px] text-[14px] text-gray-500 whitespace-nowrap">
+              {worker.role}
+            </p>
+          )}
+          <div className="flex flex-col items-start lg:mt-3 mt-0">
+            <div className="lg:block hidden">
+              {stars.map((star, index) => (
+                <span key={index} className="text-yellow-500 ">
+                  {star === "full" ? "★" : "☆"}
+                </span>
+              ))}
+            </div>
+            <div className="flex items-center">
+              <span className="text-yellow-500 block lg:hidden">★</span>
+              {worker.rating && (
+                <span className="text-gray-500 text-sm">({worker.rating})</span>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -72,8 +81,8 @@ const WorkerCard: React.FC<WorkerCardProps> = ({ worker }) => {
       {/* Experience & Total Work */}
       <div className="flex flex-col items-start w-full">
         {worker.experience && (
-          <div className="flex items-center gap-2">
-            <div>
+          <div className="flex justify-start items-center gap-2">
+            <div className="lg:mt-2 mt-0">
               <Image
                 src="/icons/duration.svg"
                 alt="duration"
@@ -81,32 +90,54 @@ const WorkerCard: React.FC<WorkerCardProps> = ({ worker }) => {
                 height={12}
               />
             </div>
-            <p className=" text-gray-400 text-sm">
-              Experience: {worker.experience}
+            <p className="lg:mt-2 mt-0 text-gray-400 lg:text-[16px] text-sm text-start">
+              {worker.experience}
             </p>
           </div>
         )}
 
         {worker.total_work && (
-          <p className="mt-2 text-gray-400 text-sm">
-            Total Work: {worker.total_work}
-          </p>
+          <div className="flex justify-start items-center gap-2">
+            <div className="lg:mt-2 mt-0">
+              <Image
+                src="/icons/check-3.svg"
+                alt="duration"
+                width={12}
+                height={12}
+              />
+            </div>
+            <p className="lg:mt-2 mt-0 text-gray-400 lg:text-[16px] text-sm text-start">
+              {worker.total_work}
+            </p>
+          </div>
         )}
 
         {worker.location && (
-          <p className="mt-2 text-gray-400 text-sm">{worker.location}</p>
+          <div className="flex justify-start items-center gap-2">
+            <div className="lg:mt-2 mt-0">
+              <Image
+                src="/icons/marker-2.svg"
+                alt="duration"
+                width={12}
+                height={12}
+              />
+            </div>
+            <p className="lg:mt-2 mt-0 text-gray-400 text-sm lg:text-[16px] text-start">
+              {worker.location}
+            </p>
+          </div>
         )}
       </div>
       <div>
         <button
           type="button"
-          className="flex justify-between h-[52px] w-[273px] bg-strok border border-secondary items-center rounded-full"
+          className="flex justify-between lg:h-[52px] lg:w-[273px] w-[147px] h-9  bg-strok border border-sectionBGhover items-center rounded-full"
         >
           <div className="w-3/4">
-            <h1>প্রোফাইল দেখুন</h1>
+            <h1 className="lg:text-[16px] text-sm">প্রোফাইল দেখুন</h1>
           </div>
           <div className="w-1/4 flex justify-end">
-            <div className="bg-primary  h-[44px] w-[44px] mr-1  rounded-full flex items-center justify-center">
+            <div className="bg-primary  lg:h-[44px] h-8 lg:w-[44px] w-8 lg:mr-1 mr-0.5  rounded-full flex items-center justify-center">
               <GoArrowUpRight className="text-xl text-white" />
             </div>
           </div>

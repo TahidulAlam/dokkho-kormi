@@ -1,0 +1,96 @@
+import Container from "@/components/shared/container/Container";
+import Title from "@/components/shared/title/Title";
+import Image from "next/image";
+import React from "react";
+
+const WhyJoinUs = () => {
+  return (
+    <Container className="">
+      <div className="flex lg:flex-row flex-col justify-between items-center lg:h-[640px] my-auto">
+        <div className="flex-1 pr-5 lg:h-[448px] flex flex-col items-start justify-between">
+          <div className="flex flex-col justify-between h-full p-4 lg:p-0">
+            <Title className="font-bold text-gray-800 mb-2.5 lg:text-start">
+              কেন আমাদের সাথে থাকবেন
+            </Title>
+            <p className="text-md text-gray-600 mb-5 lg:text-start text-center">
+              অভিজ্ঞতা, দক্ষতা ও আধুনিক কৌশলে প্রতিটি কাজ হয় পেশাদারিত্বের
+              সঙ্গে—পরিষ্কার- <br />
+              পরিচ্ছন্নতা থেকে শুরু করে মেরামত, স্থানান্তর, বিউটি কেয়ার ও
+              স্বাস্থ্যসেবা পর্যন্ত।
+            </p>
+            <ul className="list-none p-0 mb-5 h-full flex flex-col justify-between">
+              <li className="flex items-center gap-2 mb-2.5 text-md text-gray-600">
+                <div className="lg:w-12 lg:h-12 w-8 h-8 bg-strok rounded-full flex items-center justify-center">
+                  <Image
+                    src="/icons/timeIcon.svg"
+                    alt="স্টেপ ১ থেকে স্টেপ ২ এর সংযোগ লাইন"
+                    width={16}
+                    height={16}
+                    className="object-cover"
+                    unoptimized
+                  />
+                </div>
+                যেকোনো সময়, যেকোনো স্থানে আমরা প্রস্তুত।
+              </li>
+              <li className="flex items-center gap-2 mb-2.5 text-md text-gray-600">
+                <div className="lg:w-12 lg:h-12 w-8 h-8 bg-strok rounded-full flex items-center justify-center">
+                  <Image
+                    src="/icons/workerIcon.svg"
+                    alt="স্টেপ ১ থেকে স্টেপ ২ এর সংযোগ লাইন"
+                    width={16}
+                    height={16}
+                    className="object-cover"
+                    unoptimized
+                  />
+                </div>
+                অভিজ্ঞ ও পেশাদার কর্মীরা সম্পন্ন করে।
+              </li>
+              <li className="flex items-center gap-2 mb-2.5 text-md text-gray-600">
+                <div className="lg:w-12 lg:h-12 w-8 h-8 bg-strok rounded-full flex items-center justify-center">
+                  <Image
+                    src="/icons/fastRunIcon.svg"
+                    alt="স্টেপ ১ থেকে স্টেপ ২ এর সংযোগ লাইন"
+                    width={16}
+                    height={16}
+                    className="object-cover"
+                    unoptimized
+                  />
+                </div>
+                অর্ডার পাওয়ার পর দ্রুত কর্মী পাঠানো হয়।
+              </li>
+              <li className="flex items-center gap-2 mb-2.5 text-md text-gray-600">
+                <div className="lg:w-12 lg:h-12 w-8 h-8 bg-strok rounded-full flex items-center justify-center">
+                  <Image
+                    src="/icons/safetyIcon.svg"
+                    alt="স্টেপ ১ থেকে স্টেপ ২ এর সংযোগ লাইন"
+                    width={16}
+                    height={16}
+                    className="object-cover"
+                    unoptimized
+                  />
+                </div>
+                আপনার নিরাপত্তা আমাদের অগ্রাধিকার।
+              </li>
+            </ul>
+          </div>
+          <button className="bg-yellow-400 text-gray-800 py-2.5 px-5 rounded-md text-base cursor-pointer lg:self-start self-center mb-8 lg:mb-0">
+            রেজিস্ট্রেশন
+          </button>
+        </div>
+        <div className="flex-1 relative ">
+          <Image
+            src="/images/image4.png"
+            alt="Cleaning team"
+            width={647}
+            height={448}
+            className="w-full h-auto rounded-lg object-cover"
+            priority
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 647px"
+          />
+        </div>
+      </div>
+    </Container>
+  );
+};
+
+export default WhyJoinUs;

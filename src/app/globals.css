@@ -6,6 +6,10 @@
   --primary: #3CA200;
   --secondary: #007B08;
   --strok: #DAE7DB;
+  --sectionBGhover: #60CF85;
+  --inputFill: #F0F5F0;
+  --bodyText: #656565;
+   --gradient-linear: linear-gradient(to bottom, #F4F6F0, #ffffff);
 }
 
 @theme inline {
@@ -14,6 +18,10 @@
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
   --color-strok: var(--strok);
+  --color-sectionBGhover: var(--sectionBGhover);
+  --color-inputFill: var(--inputFill);
+  --color-bodyText: var(--bodyText);
+   --color-gradient-linear: var(--gradient-linear);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-solaimanilipiNormal: var(--font-solaimanilipi_normal);

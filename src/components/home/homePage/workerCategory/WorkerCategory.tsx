@@ -44,91 +44,91 @@ const WorkerCategory: React.FC = () => {
   }, []);
 
   return (
-    <Container>
-      <div className="flex justify-center items-center">
-        <h1 className="mb-6 lg:mb-5 lg:mt-24 mt-11 lg:text-[40px] text-2xl">
-          কর্মী বিভাগ সমূহ
-        </h1>
-      </div>
-      <div className="relative">
-        <Swiper
-          onSwiper={(swiper) => (swiperRef.current = swiper)}
-          modules={[Navigation, A11y]}
-          loop={true}
-          spaceBetween={20}
-          breakpoints={{
-            320: { slidesPerView: 4 },
-            480: { slidesPerView: 4 },
-            640: { slidesPerView: 4 },
-            1024: { slidesPerView: 6 },
-            1280: { slidesPerView: 8 },
-          }}
-        >
-          {workers.map((worker) => (
-            <SwiperSlide key={worker.id}>
-              <div className="flex flex-col justify-center items-center">
-                <div className="bg-strok border border-white rounded-full  lg:h-[100px] lg:w-[100px] w-[74px] h-[74px] flex items-center justify-center lg:mb-4">
-                  <Image
-                    src={worker.image}
-                    alt={worker.name}
-                    width={36}
-                    height={36}
-                    className="object-cover"
-                  />
+    <>
+      <Container className="lg:h-[400px] h-[230px]">
+        <div className="flex justify-center items-center">
+          <h1 className="mb-6 lg:mb-5 lg:mt-24 mt-11 lg:text-[40px] text-2xl">
+            কর্মী বিভাগ সমূহ
+          </h1>
+        </div>
+        <div className="relative">
+          <Swiper
+            onSwiper={(swiper) => (swiperRef.current = swiper)}
+            modules={[Navigation, A11y]}
+            loop={true}
+            spaceBetween={20}
+            breakpoints={{
+              320: { slidesPerView: 4 },
+              480: { slidesPerView: 4 },
+              640: { slidesPerView: 4 },
+              1024: { slidesPerView: 6 },
+              1280: { slidesPerView: 8 },
+            }}
+          >
+            {workers.map((worker) => (
+              <SwiperSlide key={worker.id}>
+                <div className="flex flex-col justify-center items-center">
+                  <div className="bg-strok border border-white rounded-full  lg:h-[100px] lg:w-[100px] w-[74px] h-[74px] flex items-center justify-center lg:mb-4">
+                    <Image
+                      src={worker.image}
+                      alt={worker.name}
+                      width={36}
+                      height={36}
+                      className="object-cover lg:w-9 lg:h-9 w-6 h-6"
+                    />
+                  </div>
+                  <h1>{worker.name}</h1>
                 </div>
-                <h1>{worker.name}</h1>
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+              </SwiperSlide>
+            ))}
+          </Swiper>
 
-        {/* Custom navigation buttons */}
-        <div className="hidden 2xl:block">
-          <button
-            ref={prevRef}
-            aria-label="Previous"
-            className="absolute 2xl:-left-10 lg:left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-strok  z-20 "
-          >
-            <svg
-              className="w-3 h-3 text-green-700 "
-              viewBox="0 0 24 24"
-              fill="none"
+          {/* Custom navigation buttons */}
+          <div className="hidden 2xl:block">
+            <button
+              ref={prevRef}
+              aria-label="Previous"
+              className="absolute 2xl:-left-10 lg:left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-strok  z-20 "
             >
-              <path
-                d="M15 6L9 12L15 18"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
-        </div>
-        <div className="hidden 2xl:block">
-          <button
-            ref={nextRef}
-            aria-label="Next"
-            className="absolute 2xl:-right-10 lg:right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-strok  z-20"
-          >
-            <svg
-              className="w-3 h-3 text-green-700"
-              viewBox="0 0 24 24"
-              fill="none"
+              <svg
+                className="w-3 h-3 text-green-700 "
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <path
+                  d="M15 6L9 12L15 18"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+          <div className="hidden 2xl:block">
+            <button
+              ref={nextRef}
+              aria-label="Next"
+              className="absolute 2xl:-right-10 lg:right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-strok  z-20"
             >
-              <path
-                d="M9 6L15 12L9 18"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
+              <svg
+                className="w-3 h-3 text-green-700"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <path
+                  d="M9 6L15 12L9 18"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
         </div>
-
-        {/* Custom pagination container */}
-      </div>
-    </Container>
+      </Container>
+    </>
   );
 };
 

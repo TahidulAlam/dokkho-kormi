@@ -33,12 +33,12 @@ export default function HeroSection({
         priority
       />
 
-      <div className="absolute inset-0 bg-black/0" />
+      <div className="absolute inset-0 bg-black/0 " />
 
       <div className="relative z-10 flex flex-col items-center justify-center text-center px-4 mx-auto">
         <div className=" flex flex-col items-center justify-center lg:w-[800px] w-[315px]  lg:h-[400px] h-[164px] bg-white/5 backdrop-blur-[4px] border border-white/20 rounded-2xl  shadow-2xl">
           {title && (
-            <h1 className="text-[28px] h-[20px] md:text-5xl lg:text-[44px] font-bold text-white leading-tight lg:mb-8 mb-5">
+            <h1 className="text-[28px] h-[20px] lg:h-auto md:text-5xl lg:text-[44px] font-bold text-white leading-tight lg:mb-8 mb-5">
               {title}
             </h1>
           )}

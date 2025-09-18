@@ -3,6 +3,7 @@
 import React from "react";
 import Navbar from "../shared/homeLayout/navbar/Navbar";
 import { UserType } from "@/types/user";
+import Footer from "../shared/footer/Footer";
 // import HomePage from "./homePage/HomePage";
 
 interface HomeLayoutProps {
@@ -17,6 +18,7 @@ const HomeLayout: React.FC<HomeLayoutProps> = ({ userType, children }) => {
       </div>
       {/* <HomePage /> */}
       <div>{children}</div>
+      <Footer />
     </div>
   );
 };
