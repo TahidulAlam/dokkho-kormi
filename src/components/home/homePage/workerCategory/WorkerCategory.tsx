@@ -17,16 +17,21 @@ interface Worker {
 }
 
 const workers: Worker[] = [
-  { id: 1, name: "পরিচ্ছন্নতা", role: "Electrician", image: "/vector.png" },
-  { id: 2, name: "পরিচ্ছন্নতা", role: "Plumber", image: "/vector.png" },
-  { id: 3, name: "এসি সার্ভিস", role: "Carpenter", image: "/vector.png" },
-  { id: 4, name: "বিউটি", role: "Painter", image: "/vector.png" },
-  { id: 5, name: "হেলথ কেয়ার", role: "Mechanic", image: "/vector.png" },
-  { id: 6, name: "ইলেকট্রিক", role: "Electrician", image: "/vector.png" },
-  { id: 7, name: "ইলেকট্রিক", role: "Plumber", image: "/vector.png" },
-  { id: 8, name: "প্লাম্বিং", role: "Carpenter", image: "/vector.png" },
-  { id: 9, name: "এসি সার্ভিস", role: "Painter", image: "/vector.png" },
-  { id: 10, name: "বিউটি", role: "Mechanic", image: "/vector.png" },
+  {
+    id: 1,
+    name: "পরিচ্ছন্নতা",
+    role: "Electrician",
+    image: "/icons/Vector.png",
+  },
+  { id: 2, name: "পরিচ্ছন্নতা", role: "Plumber", image: "/icons/Vector.png" },
+  { id: 3, name: "এসি সার্ভিস", role: "Carpenter", image: "/icons/Vector.png" },
+  { id: 4, name: "বিউটি", role: "Painter", image: "/icons/Vector.png" },
+  { id: 5, name: "হেলথ কেয়ার", role: "Mechanic", image: "/icons/Vector.png" },
+  { id: 6, name: "ইলেকট্রিক", role: "Electrician", image: "/icons/Vector.png" },
+  { id: 7, name: "ইলেকট্রিক", role: "Plumber", image: "/icons/Vector.png" },
+  { id: 8, name: "প্লাম্বিং", role: "Carpenter", image: "/icons/Vector.png" },
+  { id: 9, name: "এসি সার্ভিস", role: "Painter", image: "/icons/Vector.png" },
+  { id: 10, name: "বিউটি", role: "Mechanic", image: "/icons/Vector.png" },
 ];
 
 const WorkerCategory: React.FC = () => {

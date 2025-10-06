@@ -42,7 +42,7 @@ const FooterContent = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 w-full">
           <div className="md:col-span-1">
             <div className="flex items-center mb-4">
-              <Image src="/logo.png" width={104} height={42} alt="Logo" />
+              <Image src="/logo/Logo.png" width={104} height={42} alt="Logo" />
             </div>
             <p className="text-gray-600 max-w-md leading-relaxed">
               দক্ষতার সাথে কাজ করুন এবং সফলতা অর্জন করুন। <br />

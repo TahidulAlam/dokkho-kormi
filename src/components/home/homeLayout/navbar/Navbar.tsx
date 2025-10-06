@@ -41,21 +41,38 @@ const profile: ProfileData = {
   role: "Chef",
   image: "/images/profileImage/profileImg.png",
 };
-
+const userId = "user1";
 const profilemenuItems: MenuItem[] = [
   {
     icon: User,
     label: "Your Profile",
     onClick: () => alert("Profile clicked"),
+    href: `/home/profile/${userId}`,
   },
   {
     icon: Settings,
     label: "Settings",
     onClick: () => alert("Settings clicked"),
+    href: `/home/profile/${userId}`,
   },
-  { icon: CreditCard, label: "Credit", onClick: () => alert("Credit clicked") },
-  { icon: Zap, label: "Plan", onClick: () => alert("Plan clicked") },
-  { icon: Rocket, label: "Boost", onClick: () => alert("Boost clicked") },
+  {
+    icon: CreditCard,
+    label: "Credit",
+    onClick: () => alert("Credit clicked"),
+    href: `/home/profile/${userId}`,
+  },
+  {
+    icon: Zap,
+    label: "Plan",
+    onClick: () => alert("Plan clicked"),
+    href: `/home/profile/${userId}`,
+  },
+  {
+    icon: Rocket,
+    label: "Boost",
+    onClick: () => alert("Boost clicked"),
+    href: `/home/profile/${userId}`,
+  },
 ];
 
 const profileDropdown: DropdownItem[] = [
@@ -116,7 +133,7 @@ const Navbar: React.FC<NavbarProps> = ({ userType = "guest", navItems }) => {
         {/* Logo */}
         <Link href="/home" className="flex-shrink-0 lg:ml-0 ml-5">
           <Image
-            src="/logo.png"
+            src="/logo/Logo.png"
             width={120}
             height={48}
             alt="Logo"
@@ -124,7 +141,7 @@ const Navbar: React.FC<NavbarProps> = ({ userType = "guest", navItems }) => {
             priority
           />
           <Image
-            src="/logo.png"
+            src="/logo/Logo.png"
             width={64}
             height={28}
             alt="Logo"
