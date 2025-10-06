@@ -93,6 +93,16 @@ const profileDropdown: DropdownItem[] = [
     ),
   },
 ];
+const notificationDropdown: DropdownItem[] = [
+  {
+    id: "profile-menu",
+    content: (
+      <div className="w-full h-full flex justify-center items-center">
+        <h1>No Notifiction Here</h1>
+      </div>
+    ),
+  },
+];
 
 const defaultLinks: Record<UserType, NavItem[]> = {
   guest: [
@@ -172,14 +182,21 @@ const Navbar: React.FC<NavbarProps> = ({ userType = "guest", navItems }) => {
         <div className="flex items-center gap-3">
           {["worker", "client"].includes(userType) && (
             <div className="flex gap-2 items-center">
-              <Link
-                href="/home/notifications"
-                className="relative w-10 h-10 lg:flex hidden items-center justify-center bg-white rounded-full shadow-sm hover:shadow-md transition"
-                aria-label="Notifications"
-              >
-                <Bell className="w-5 h-5 text-primary" />
-                <span className="absolute top-2 right-2 h-2 w-2 bg-red-600 rounded-full" />
-              </Link>
+              <div className="" aria-label="Notifications">
+                <Dropdown
+                  label={
+                    <div className="relative w-10 h-10 lg:flex hidden items-center justify-center bg-white rounded-full shadow-sm hover:shadow-md transition">
+                      <Bell className="w-5 h-5 text-primary" />
+                      <span className="absolute top-2 right-2 h-2 w-2 bg-red-600 rounded-full" />
+                    </div>
+                  }
+                  // triggerClassName="pb-1"
+                  showTriggerIcon={false}
+                  labelClass="border-none mb-1"
+                  menuItems={notificationDropdown}
+                  position="bottom-right"
+                />
+              </div>
               <Link
                 href="/home/messages"
                 className="relative w-10 h-10 lg:flex hidden items-center justify-center bg-white rounded-full shadow-sm hover:shadow-md transition"
@@ -202,8 +219,9 @@ const Navbar: React.FC<NavbarProps> = ({ userType = "guest", navItems }) => {
                       <span className="absolute bottom-[2px] right-0 size-3 rounded-full border-[2px] border-white bg-green-500"></span>
                     </div>
                   }
-                  triggerClassName="pb-1"
-                  labelClass="border-none"
+                  // triggerClassName="pb-1"
+                  showTriggerIcon={false}
+                  labelClass="border-none mb-1"
                   menuItems={profileDropdown}
                   position="bottom-right"
                 />

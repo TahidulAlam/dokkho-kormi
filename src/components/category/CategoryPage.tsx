@@ -478,9 +478,9 @@ const CategoryPage = () => {
         </Container>
       </div>
 
-      <Container className="mt-4">
+      <Container className="mt-4 ">
         {/* Results Info */}
-        <div className="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+        <div className="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mx-1.5">
           <p className="text-sm text-gray-600">
             {filteredUsers.length} জন কর্মী পাওয়া গেছে
             {searchQuery && (

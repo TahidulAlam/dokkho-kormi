@@ -4,6 +4,7 @@ import Image from "next/image";
 import { BsInstagram, BsMailbox, BsTwitter } from "react-icons/bs";
 import { FaFacebook } from "react-icons/fa";
 import { BiMapPin, BiPhoneIncoming } from "react-icons/bi";
+import Decoration from "../ui/decoration/Decoration";
 
 const services = [
   "পরিচ্ছন্নতা",
@@ -120,6 +121,32 @@ const FooterContent = () => {
           </div>
         </div>
       </Container>
+      <Decoration
+        src="/vector/footerVector/Group231.svg"
+        alt="Decoration"
+        preset="topLeft"
+        className="-z-10 w-16 h-16 mt-10 ml-10"
+        opacity="low"
+        height={64}
+        width={64}
+      />
+      <Decoration
+        src="/vector/footerVector/Group231.svg"
+        alt="Decoration"
+        preset="bottomRight"
+        className="-z-10 w-16 h-16 mb-10 mr-10"
+        opacity="low"
+        height={64}
+        width={64}
+      />
+      <Decoration
+        src="/vector/footerVector/Star8.png"
+        alt="Decoration"
+        preset="topRight"
+        className="z-10 w-16 h-16 mt-10 mr-50"
+        height={64}
+        width={64}
+      />
     </div>
   );
 };

@@ -78,23 +78,6 @@ HeroSectionProps) {
     },
   ];
 
-  // const dayItems: DropdownItem[] = [
-  //   {
-  //     id: "1",
-  //     label: "ঢাকা",
-  //     onClick: () => setSelectedDate("ঢাকা"),
-  //   },
-  //   {
-  //     id: "2",
-  //     label: "চট্টগ্রাম",
-  //     onClick: () => setSelectedDate("চট্টগ্রাম"),
-  //   },
-  //   {
-  //     id: "3",
-  //     label: "খুলনা",
-  //     onClick: () => setSelectedDate("খুলনা"),
-  //   },
-  // ];
   return (
     <section className="relative lg:h-[800px] h-[240px] w-full flex items-center justify-center overflow-hidden">
       {/* Background Image */}
@@ -123,23 +106,16 @@ HeroSectionProps) {
           <div className="grid grid-cols-2 lg:gap-5 gap-3.5 lg:mb-5 mb-3 ">
             <Dropdown
               label={selectedPlace}
-              labelClass="bg-white p-2 lg:w-[184px] w-[67px] flex justify-between text-gray-600 whitespace-nowrap gap-2 mb-1"
+              labelClass="bg-white p-2 lg:w-[184px] w-[67px] flex justify-between text-gray-600 whitespace-nowrap gap-2 mb-1 overflow-hidden "
               menuItems={placeItems}
               position="bottom-center"
             />
             <Dropdown
               label={selectedWorkType}
-              labelClass="bg-white p-2 lg:w-[184px] w-[67px] flex justify-between text-gray-600 whitespace-nowrap gap-2 mb-1"
-              labelHeaderClass="bg-blue-500"
+              labelClass="bg-white p-2 lg:w-[184px] w-[67px] flex justify-between text-gray-600 whitespace-nowrap gap-2 mb-1 overflow-hidden"
               menuItems={workTypeItems}
               position="bottom-center"
             />
-            {/* <Dropdown
-              label={selectedDate}
-              labelClass="bg-white p-2 lg:w-[184px] w-[67px] flex justify-between text-gray-600 whitespace-nowrap gap-2 mb-1"
-              menuItems={dayItems}
-              position="bottom-center"
-            /> */}
           </div>
           <div>
             <Button variant="secondary" onClick={handleSearch}>
