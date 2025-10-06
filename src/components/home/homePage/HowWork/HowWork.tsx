@@ -1,12 +1,14 @@
-import PrimaryBtn from "@/components/shared/button/PrimaryBtn";
+"use client";
 import Container from "@/components/shared/container/Container";
-import Title from "@/components/shared/title/Title";
+import Title from "@/components/shared/ui/title/Title";
 import Image from "next/image";
 import React from "react";
+import Button from "@/components/shared/ui/button/Button";
+import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 
 const HowWork = () => {
   return (
-    <div className="lg:min-h-[736px] min-h-[830px] lg:mt-72 mt-[198px] ml-4 mr-4 lg:ml-6 lg:mr-6 bg-gradient-linear rounded-xl">
+    <div className="lg:min-h-[736px] min-h-[830px] lg:mt-72 mt-[198px] ml-4 mr-4 lg:ml-6 lg:mr-6 bg-gradient-linear rounded-xl bg-gradient-to-b from-[#F4F6F0] to-white">
       <div className="relative">
         <Container>
           {/* Title & Button */}
@@ -14,9 +16,11 @@ const HowWork = () => {
             <Title className="lg:mb-5 mb-4 mt-11 lg:mt-24">
               সেবা নেয়ার সহজ উপায়
             </Title>
-            <PrimaryBtn className="border-none bg-[#F2D701] lg:h-[44px] h-[36px] w-[98px] mb-8 hidden lg:block">
-              খোঁজ করুন
-            </PrimaryBtn>
+            <div>
+              <Button className=" mb-8 hidden lg:block" variant="secondary">
+                সেবা নিন
+              </Button>
+            </div>
           </div>
 
           {/* Steps */}
@@ -42,16 +46,13 @@ const HowWork = () => {
                 </p>
               </div>
             </div>
-
             {/* Line 1 (desktop) */}
-            <div className="absolute left-[165px] top-[195px] hidden lg:block">
-              <Image
-                src="/vector/line1.svg"
-                alt="স্টেপ ১ থেকে স্টেপ ২ এর সংযোগ লাইন"
-                width={433}
-                height={78}
-                className="object-cover"
-                unoptimized
+            <div className="absolute left-[145px] top-[110px] hidden lg:block">
+              <DotLottieReact
+                src="/animation/optimized_roundIconLineMove1.json"
+                loop
+                autoplay
+                style={{ width: "450px", height: "268px" }}
               />
             </div>
 
@@ -68,7 +69,7 @@ const HowWork = () => {
                 />
               </div>
             </div>
-
+            {/* further_optimized_roundIconLineMove2 */}
             {/* Step 2 */}
             <div className="lg:self-end self-center h-[180px] w-[291px]">
               <div className="flex flex-col items-center">
@@ -92,14 +93,12 @@ const HowWork = () => {
             </div>
 
             {/* Line 2 (desktop) */}
-            <div className="absolute right-52 top-16 hidden lg:block">
-              <Image
-                src="/vector/line2.svg"
-                alt="স্টেপ ২ থেকে স্টেপ ৩ এর সংযোগ লাইন"
-                width={434}
-                height={151}
-                className="object-cover"
-                unoptimized
+            <div className="absolute right-48 top-0 hidden lg:block">
+              <DotLottieReact
+                src="/animation/further_optimized_roundIconLineMove2.json"
+                loop
+                autoplay
+                style={{ width: "480px", height: "278px" }}
               />
             </div>
 
@@ -141,7 +140,34 @@ const HowWork = () => {
         </Container>
 
         {/* Decorative Ellipse */}
-        <div className="absolute lg:-bottom-1/2 bottom-0 right-0 overflow-hidden">
+        <div className="absolute lg:-top-10 z-10 top-0 lg:right-1/6 rotate-180 overflow-hidden">
+          <Image
+            src="/vector/star14.png"
+            alt="পেছনের অলঙ্করণ ইলিপস"
+            width={112}
+            height={112}
+            className="overflow-hidden"
+          />
+        </div>
+        <div className="absolute lg:-bottom-1/4 bottom-0 lg:-right-6 overflow-hidden">
+          <Image
+            src="/vector/Ellipse2.svg"
+            alt="পেছনের অলঙ্করণ ইলিপস"
+            width={400}
+            height={400}
+            className="overflow-hidden"
+          />
+        </div>
+        <div className="absolute lg:bottom-20 bottom-0 lg:left-0 rotate-180 overflow-hidden">
+          <Image
+            src="/vector/star14.png"
+            alt="পেছনের অলঙ্করণ ইলিপস"
+            width={112}
+            height={112}
+            className="overflow-hidden"
+          />
+        </div>
+        <div className="absolute lg:-bottom-1/2 bottom-0 lg:-left-6 rotate-180 overflow-hidden">
           <Image
             src="/vector/Ellipse2.svg"
             alt="পেছনের অলঙ্করণ ইলিপস"

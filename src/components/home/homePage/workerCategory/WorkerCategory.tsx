@@ -47,7 +47,7 @@ const WorkerCategory: React.FC = () => {
     <>
       <Container className="lg:h-[400px] h-[230px]">
         <div className="flex justify-center items-center">
-          <h1 className="mb-6 lg:mb-5 lg:mt-24 mt-11 lg:text-[40px] text-2xl">
+          <h1 className="mb-6 lg:mb-5 lg:mt-24 mt-11 lg:text-[40px] text-2xl text-black">
             কর্মী বিভাগ সমূহ
           </h1>
         </div>
@@ -77,7 +77,7 @@ const WorkerCategory: React.FC = () => {
                       className="object-cover lg:w-9 lg:h-9 w-6 h-6"
                     />
                   </div>
-                  <h1>{worker.name}</h1>
+                  <h1 className="text-black">{worker.name}</h1>
                 </div>
               </SwiperSlide>
             ))}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="81" viewBox="0 0 440 81" fill="none">
+  <path id="linePath" d="M4 5L6.38675 0H0.613249L3 5H4ZM439.387 78L436.5 75.1133L433.613 78L436.5 80.8867L439.387 78Z..."
+        fill="none" stroke="#007B08" stroke-width="1"/>
+
+  <!-- Point to animate -->
+  <circle r="3" fill="red">
+    <animateMotion dur="5s" repeatCount="indefinite">
+      <mpath xlink:href="#linePath"/>
+    </animateMotion>
+  </circle>
+</svg>

@@ -1,15 +1,19 @@
+"use client";
 import Container from "@/components/shared/container/Container";
-import Title from "@/components/shared/title/Title";
+import Button from "@/components/shared/ui/button/Button";
+import Title from "@/components/shared/ui/title/Title";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import React from "react";
 
 const WhyJoinUs = () => {
+  const router = useRouter();
   return (
     <Container className="">
       <div className="flex lg:flex-row flex-col justify-between items-center lg:h-[640px] my-auto">
-        <div className="flex-1 pr-5 lg:h-[448px] flex flex-col items-start justify-between">
+        <div className="flex-1 lg:h-[448px] flex flex-col items-start justify-between">
           <div className="flex flex-col justify-between h-full p-4 lg:p-0">
-            <Title className="font-bold text-gray-800 mb-2.5 lg:text-start">
+            <Title className="font-bold text-gray-800 mb-5 lg:text-start mt-11">
               কেন আমাদের সাথে থাকবেন
             </Title>
             <p className="text-md text-gray-600 mb-5 lg:text-start text-center">
@@ -73,9 +77,14 @@ const WhyJoinUs = () => {
               </li>
             </ul>
           </div>
-          <button className="bg-yellow-400 text-gray-800 py-2.5 px-5 rounded-md text-base cursor-pointer lg:self-start self-center mb-8 lg:mb-0">
-            রেজিস্ট্রেশন
-          </button>
+          <div>
+            <Button
+              onClick={() => router.push("/home/registration")}
+              variant="secondary"
+            >
+              রেজিস্ট্রেশন
+            </Button>
+          </div>
         </div>
         <div className="flex-1 relative ">
           <Image
@@ -85,7 +94,7 @@ const WhyJoinUs = () => {
             height={448}
             className="w-full h-auto rounded-lg object-cover"
             priority
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 647px"
+            // sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 647px"
           />
         </div>
       </div>

@@ -1,5 +1,5 @@
 import Container from "@/components/shared/container/Container";
-import Title from "@/components/shared/title/Title"; // Note: This import is unused in the code; consider removing if not needed elsewhere.
+import Title from "@/components/shared/ui/title/Title"; // Note: This import is unused in the code; consider removing if not needed elsewhere.
 import Image from "next/image";
 import React from "react";
 import WhyJoinUs from "../topRatedWorker/WhyJoinUs";
@@ -30,7 +30,7 @@ const SuggestionTips = () => {
   ];
 
   return (
-    <div className="bg-primary relative lg:h-[996px] h-[1596px] rounded-b-2xl ">
+    <div className="bg-primary relative lg:h-[912px] h-[1624px] rounded-b-2xl ">
       <Container className="relative lg:mb-24 mb-10 pt-20">
         {/* Header */}
         <div className="text-center mb-12">
@@ -42,11 +42,11 @@ const SuggestionTips = () => {
         </div>
 
         {/* Tips Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mx-auto">
           {tips.map((tip) => (
             <div
               key={tip.id}
-              className="bg-white rounded-2xl overflow-hidden px-4 py-5 lg:h-[403px] lg:w-[413px] h-[350px] w-full"
+              className="bg-white rounded-2xl overflow-hidden px-4 py-5 lg:h-[403px] lg:w-[413px] h-[350px] w-[343px] mx-auto"
             >
               {/* Image */}
               <div className="flex justify-center items-center">

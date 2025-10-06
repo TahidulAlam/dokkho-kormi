@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 import { GoArrowUpRight } from "react-icons/go";
 
@@ -30,7 +31,7 @@ const WorkerCard: React.FC<WorkerCardProps> = ({ worker }) => {
   });
 
   return (
-    <div className="bg-white rounded-xl lg:p-4 p-2 border border-sectionBGhover lg:w-[305px] lg:h-[364px] w-[170px] h-48 flex flex-col items-center justify-between text-center ml-1.5 lg:ml-0">
+    <div className="bg-white rounded-xl lg:p-4 p-2 border border-strok lg:w-[305px] lg:h-[364px] w-[170px] h-48 flex flex-col items-center justify-between text-center ml-1.5 lg:ml-0">
       {/* Worker Image */}
       <div className="flex items-start w-full gap-3">
         <div className="">
@@ -129,8 +130,8 @@ const WorkerCard: React.FC<WorkerCardProps> = ({ worker }) => {
         )}
       </div>
       <div>
-        <button
-          type="button"
+        <Link
+          href={`/home/worker/${worker.id}`}
           className="flex justify-between lg:h-[52px] lg:w-[273px] w-[147px] h-9  bg-strok border border-sectionBGhover items-center rounded-full"
         >
           <div className="w-3/4">
@@ -141,7 +142,7 @@ const WorkerCard: React.FC<WorkerCardProps> = ({ worker }) => {
               <GoArrowUpRight className="text-xl text-white" />
             </div>
           </div>
-        </button>
+        </Link>
       </div>
     </div>
   );

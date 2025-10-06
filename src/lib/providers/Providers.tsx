@@ -7,7 +7,7 @@ import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 import { store, persistor, RootState } from "../redux/store";
 import { setHydrated } from "../redux/slices/hydrationSlice";
-import GlobalLoading from "@/components/shared/loading/GlobalLoading";
+import GlobalLoading from "@/components/shared/ui/loading/GlobalLoading";
 
 interface ReduxProviderProps {
   children: ReactNode;

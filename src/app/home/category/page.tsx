@@ -1,7 +1,8 @@
+import CategoryPage from "@/components/category/CategoryPage";
 import React from "react";
 
 const page = () => {
-  return <div>page</div>;
+  return <CategoryPage />;
 };
 
 export default page;

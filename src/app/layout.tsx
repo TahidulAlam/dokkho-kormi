@@ -34,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth  md:scroll-auto">
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${solaimaniLipiNormal.className} ${solaimaniLipiBold.className} antialiased`}
         // suppressHydrationWarning
