@@ -38,7 +38,7 @@ const Button: React.FC<ButtonProps> = React.memo(
     const sizes: Record<ButtonSize, string> = {
       none: "",
       sm: "px-3 py-2 text-sm ",
-      md: "px-6 py-2",
+      md: "lg:px-6 lg:py-2 px-5 py-1.5 text-base",
       lg: "px-8 py-3 text-lg",
     };
 
@@ -46,7 +46,7 @@ const Button: React.FC<ButtonProps> = React.memo(
       <button
         type={type}
         className={`${baseClasses} ${variants[variant]} ${sizes[size]} ${
-          disabled ? "opacity-50 cursor-not-allowed" : ""
+          disabled ? "opacity-50 cursor-not-allowed " : ""
         } ${className}`}
         disabled={disabled}
         onClick={onClick}

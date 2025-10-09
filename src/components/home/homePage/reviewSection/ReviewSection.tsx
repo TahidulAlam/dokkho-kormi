@@ -169,16 +169,16 @@ const ReviewSection = () => {
       </div>
 
       {/* Center - Image Swiper */}
-      <div className="absolute left-1/2 lg:top-1/2 top-6/12 -translate-x-1/2 -translate-y-1/2 w-[140px] h-[160px] md:w-[220px] md:h-[260px] lg:w-[274px] lg:h-[312px] z-10">
+      <div className="absolute left-1/2 lg:top-1/2 top-6/12 -translate-x-1/2 -translate-y-1/2 w-[140px] h-[160px] md:w-[220px] md:h-[260px] lg:w-[274px] lg:h-[312px] z-20">
         <div className="absolute lg:-bottom-4/12 lg:-top-4/12 bottom-0 lg:-left-20 rotate-180 overflow-hidden h-[500px] w-[500px] lg:block hidden pointer-events-none">
-          <Image
+          {/* <Image
             src="/vector/Ellipse11.png"
             alt=""
             width={600}
             height={600}
             className="overflow-hidden"
             priority={false}
-          />
+          /> */}
         </div>
         <Swiper
           onSwiper={(swiper) => (imageSwiperRef.current = swiper)}
@@ -263,9 +263,17 @@ const ReviewSection = () => {
         src="/vector/Star8.png"
         alt="Decoration"
         preset="leftCenter"
-        className="z-10 ml-14 w-36 h-3w-36"
+        className="z-10 ml-14 w-36 h-36"
         height={200}
         width={200}
+      />
+      <Decoration
+        src="/vector/Ellipse11.png"
+        alt="Decoration"
+        preset="center"
+        className=" z-10 w-96 h-96"
+        height={400}
+        width={400}
       />
     </section>
   );

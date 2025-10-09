@@ -4,6 +4,7 @@ import Image from "next/image";
 import { BsInstagram, BsMailbox, BsTwitter } from "react-icons/bs";
 import { FaFacebook } from "react-icons/fa";
 import { BiMapPin, BiPhoneIncoming } from "react-icons/bi";
+import Decoration from "../ui/decoration/Decoration";
 
 const services = [
   "পরিচ্ছন্নতা",
@@ -42,7 +43,7 @@ const FooterContent = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 w-full">
           <div className="md:col-span-1">
             <div className="flex items-center mb-4">
-              <Image src="/logo.png" width={104} height={42} alt="Logo" />
+              <Image src="/logo/Logo.png" width={104} height={42} alt="Logo" />
             </div>
             <p className="text-gray-600 max-w-md leading-relaxed">
               দক্ষতার সাথে কাজ করুন এবং সফলতা অর্জন করুন। <br />
@@ -120,6 +121,32 @@ const FooterContent = () => {
           </div>
         </div>
       </Container>
+      <Decoration
+        src="/vector/footerVector/Group231.svg"
+        alt="Decoration"
+        preset="topLeft"
+        className="-z-10 w-16 h-16 mt-10 ml-10"
+        opacity="low"
+        height={64}
+        width={64}
+      />
+      <Decoration
+        src="/vector/footerVector/Group231.svg"
+        alt="Decoration"
+        preset="bottomRight"
+        className="-z-10 w-16 h-16 mb-10 mr-10"
+        opacity="low"
+        height={64}
+        width={64}
+      />
+      <Decoration
+        src="/vector/footerVector/Star8.png"
+        alt="Decoration"
+        preset="topRight"
+        className="z-10 w-16 h-16 mt-10 mr-50"
+        height={64}
+        width={64}
+      />
     </div>
   );
 };

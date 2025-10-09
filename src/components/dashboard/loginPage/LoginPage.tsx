@@ -7,6 +7,7 @@ import { Eye, EyeOff, ArrowRight } from "lucide-react";
 import Container from "@/components/shared/container/Container";
 import Button from "@/components/shared/ui/button/Button";
 import Decoration from "@/components/shared/ui/decoration/Decoration";
+import Link from "next/link";
 
 interface FormData {
   email: string;
@@ -271,13 +272,12 @@ export default function LoginPage() {
                 <div className="flex justify-between items-center">
                   <p className="text-center text-sm text-gray-600 pt-4  border-gray-100">
                     অ্যাকাউন্ট নেই?{" "}
-                    <button
-                      type="button"
-                      onClick={() => alert("সাইনআপ পেজে যাচ্ছেন...")}
+                    <Link
+                      href={"/home/registration"}
                       className="text-green-600 hover:text-green-700 font-semibold transition-colors focus:outline-none focus:underline"
                     >
                       সাইন আপ করুন
-                    </button>
+                    </Link>
                   </p>
                   <div>
                     <Button

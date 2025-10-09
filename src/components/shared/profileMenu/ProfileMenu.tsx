@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { LogOut } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 // Types
 export interface ProfileData {
@@ -13,7 +14,9 @@ export interface MenuItem {
   icon: React.ElementType;
   label: string;
   color?: string;
+  content?: React.ReactNode;
   onClick?: () => void;
+  href?: string;
 }
 
 export interface ProfileMenuProps {
@@ -32,13 +35,15 @@ const ProfileMenu: React.FC<ProfileMenuProps> = ({
   onToggleOnline,
 }) => {
   const [isOnline, setIsOnline] = useState(online);
-
+  const router = useRouter();
   const handleToggle = () => {
     const newState = !isOnline;
     setIsOnline(newState);
     onToggleOnline?.(newState);
   };
-
+  const handleNavigation = (href: string) => {
+    router.push(href);
+  };
   return (
     <div className="w-80 rounded-2xl p-4 font-sans">
       {/* Profile Header */}
@@ -86,7 +91,10 @@ const ProfileMenu: React.FC<ProfileMenuProps> = ({
           return (
             <button
               key={index}
-              onClick={item.onClick}
+              // onClick={item.onClick}
+              onClick={() =>
+                item.href ? handleNavigation(item.href!) : item.onClick?.()
+              }
               className="flex items-center w-full text-left p-2 rounded-lg hover:bg-gray-50 transition-colors duration-150"
             >
               <Icon

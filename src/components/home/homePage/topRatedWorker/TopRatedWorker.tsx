@@ -97,7 +97,7 @@ const users: UserProfile[] = [
 
 const TopRatedWorker: React.FC = () => {
   return (
-    <div className="relative ">
+    <div className="relative pb-11 lg:pb-0">
       <div className="absolute lg:top-6 top-2 lg:left-6 left-2 lg:right-6 right-2 lg:h-[616px] h-[313px] bg-gradient-to-b from-[#F4F6F0] to-white z-10 rounded-xl">
         <Container>
           <Title className=" lg:mt-20 mt-11 mb-6 lg:mb-4">
@@ -114,8 +114,9 @@ const TopRatedWorker: React.FC = () => {
               1024: { slidesPerView: 3, spaceBetween: 15 },
               1280: { slidesPerView: 4, spaceBetween: 20 },
             }}
-            spaceBetween={20}
+            // spaceBetween={20}
             navigation={false}
+            className="gap-2 lg:gap-4"
             renderItem={(users) => <ProfileCard user={users} />}
           />
         </Container>

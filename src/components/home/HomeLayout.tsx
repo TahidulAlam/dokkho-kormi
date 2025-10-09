@@ -99,7 +99,7 @@ const HomeLayout: React.FC<HomeLayoutProps> = ({
               id: "notifications",
               label: "Notifications",
               icon: Bell,
-              href: "/admin/notifications", // Added missing href
+              href: "/admin/notifications",
               badge: 3,
             },
           ],
@@ -113,7 +113,6 @@ const HomeLayout: React.FC<HomeLayoutProps> = ({
               icon: LogOut,
               onClick: () => {
                 console.log("Logging out...");
-                // Add actual logout logic here
               },
             },
           ],
@@ -174,7 +173,6 @@ const HomeLayout: React.FC<HomeLayoutProps> = ({
               icon: LogOut,
               onClick: () => {
                 console.log("Logging out...");
-                // Add actual logout logic here
               },
             },
           ],
@@ -216,7 +214,7 @@ const HomeLayout: React.FC<HomeLayoutProps> = ({
         { href: "/home/blog", label: "ব্লগ", bold: true },
         { href: "/home/faqContuctUs", label: "যোগাযোগ", bold: true },
       ],
-      role: "Worker", // Changed from "Guest" to "Worker"
+      role: "Worker",
     },
     guest: {
       sidebar: [
@@ -250,7 +248,6 @@ const HomeLayout: React.FC<HomeLayoutProps> = ({
     },
   };
 
-  // Validate userType and fallback to guest if invalid
   const safeUserType: UserType = [
     "admin",
     "client",

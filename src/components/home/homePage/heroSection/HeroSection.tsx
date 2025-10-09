@@ -3,9 +3,15 @@
 
 import Button from "@/components/shared/ui/button/Button";
 import PrimaryBtn from "@/components/shared/ui/button/PrimaryBtn";
+import Dropdown, {
+  DropdownItem,
+} from "@/components/shared/ui/dropdown/Dropdown";
 import Select from "@/components/shared/ui/select/Select";
+import { ChevronUp } from "lucide-react";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 interface HeroSectionProps {
   imageSrc: string;
@@ -21,9 +27,55 @@ export default function HeroSection({
   imageAlt,
   title,
   subtitle,
-  ctaText = "Get Started",
-  onCtaClick,
-}: HeroSectionProps) {
+}: // ctaText = "Get Started",
+// onCtaClick,
+HeroSectionProps) {
+  const [selectedPlace, setSelectedPlace] = useState("স্থান বাছাই করুন");
+  const [selectedWorkType, setSelectedWorkType] = useState("কাজের ধরণ ");
+  const router = useRouter();
+
+  const handleSearch = () => {
+    const params = new URLSearchParams();
+    if (selectedPlace) params.append("place", selectedPlace);
+    if (selectedWorkType) params.append("workType", selectedWorkType);
+
+    router.push(`/home/category?${params.toString()}`);
+  };
+  const placeItems: DropdownItem[] = [
+    {
+      id: "1",
+      label: "ঢাকা",
+      onClick: () => setSelectedPlace("ঢাকা"),
+    },
+    {
+      id: "2",
+      label: "চট্টগ্রাম",
+      onClick: () => setSelectedPlace("চট্টগ্রাম"),
+    },
+    {
+      id: "3",
+      label: "খুলনা",
+      onClick: () => setSelectedPlace("খুলনা"),
+    },
+  ];
+  const workTypeItems: DropdownItem[] = [
+    {
+      id: "1",
+      label: "বাবুর্চি",
+      onClick: () => setSelectedWorkType("বাবুর্চি"),
+    },
+    {
+      id: "2",
+      label: "ইলেকট্রেশিয়ান",
+      onClick: () => setSelectedWorkType("ইলেকট্রেশিয়ান"),
+    },
+    {
+      id: "3",
+      label: "এসি মেকানিক",
+      onClick: () => setSelectedWorkType("এসি মেকানিক"),
+    },
+  ];
+
   return (
     <section className="relative lg:h-[800px] h-[240px] w-full flex items-center justify-center overflow-hidden">
       {/* Background Image */}
@@ -49,27 +101,24 @@ export default function HeroSection({
               {subtitle}
             </p>
           )}
-          <div className="flex lg:gap-5 gap-3.5 lg:mb-5 mb-3 ">
-            <Select
-              buttonWidth="lg:w-[184px] w-[67px] lg:h-[44px] h-[36px]"
-              optionWidth="lg:w-[200px] w-[120px]"
-              placeholder="স্থান বাছাই করুন"
+          <div className="grid grid-cols-2 lg:gap-5 gap-3.5 lg:mb-5 mb-3 ">
+            <Dropdown
+              label={selectedPlace}
+              labelClass="bg-white p-2 lg:w-[184px] w-[120px] overflow-hidden whitespace-nowrap "
+              menuItems={placeItems}
+              position="bottom-center"
             />
-            <Select
-              buttonWidth="lg:w-[184px] w-[109px] lg:h-[44px] h-[36px]"
-              //   className="lg:w-[184px] w-[109px] lg:h-[44px] h-[36px] "
-              optionWidth="lg:w-[200px] w-[120px]"
-              placeholder="কাজের ধরণ বাছাই করুন"
-            />
-            <Select
-              buttonWidth="lg:w-[184px] w-[67px] lg:h-[44px] h-[36px]"
-              className="lg:w-[184px] w-[67px]  lg:h-[44px] h-[36px] "
-              //   optionWidth="lg:w-[200px] w-[120px]"
-              placeholder="দিন নির্বাচন করুন"
+            <Dropdown
+              label={selectedWorkType}
+              labelClass="bg-white p-2 lg:w-[184px] w-[120px] overflow-hidden whitespace-nowrap"
+              menuItems={workTypeItems}
+              position="bottom-center"
             />
           </div>
           <div>
-            <Button variant="secondary">খোঁজ করুন</Button>
+            <Button variant="secondary" onClick={handleSearch}>
+              খোঁজ করুন
+            </Button>
           </div>
         </div>
       </div>

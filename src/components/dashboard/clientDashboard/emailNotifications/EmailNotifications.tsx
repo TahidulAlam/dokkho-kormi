@@ -7,7 +7,6 @@ import Title from "@/components/shared/ui/title/Title";
 import ToggleSwitch from "@/components/shared/ui/toggleSwitch/ToggleSwitch";
 import { Timer } from "lucide-react";
 import React, { useState } from "react";
-import { FaAngleDown } from "react-icons/fa";
 
 const EmailNotifications = () => {
   const [selected, setSelected] = useState("01 Times");
@@ -146,10 +145,11 @@ const EmailNotifications = () => {
               <div className="flex items-center">
                 <Dropdown
                   label={
-                    <span className="p-2 flex items-center justify-between gap-2  !text-gray-800 !text-sm">
-                      {selected} <FaAngleDown />{" "}
+                    <span className="flex items-center justify-between gap-2  !text-gray-800 !text-sm">
+                      {selected}
                     </span>
                   }
+                  labelClass="p-2"
                   menuItems={items}
                   position="bottom-right"
                 />

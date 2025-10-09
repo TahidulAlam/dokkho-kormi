@@ -1,4 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
+
 "use client";
 import React, {
   useState,
@@ -9,7 +10,11 @@ import React, {
   useMemo,
 } from "react";
 import { createPortal } from "react-dom";
-import { LiaAngleRightSolid } from "react-icons/lia";
+import {
+  LiaAngleDownSolid,
+  LiaAngleRightSolid,
+  LiaAngleUpSolid,
+} from "react-icons/lia";
 import clsx from "clsx";
 import throttle from "lodash.throttle";
 
@@ -76,6 +81,8 @@ export interface DropdownProps {
   ) => ReactNode;
   closeOnScroll?: boolean;
   menuContainerClass?: string;
+  triggerIconClass?: string;
+  showTriggerIcon?: boolean;
 }
 
 const SUBMENU_POSITION_CLASSES: Record<string, string> = {
@@ -85,7 +92,7 @@ const SUBMENU_POSITION_CLASSES: Record<string, string> = {
 
 const DROPDOWN_CLASSES = {
   menu: "absolute z-[99999] bg-white border border-gray-300 rounded-md min-w-[12rem]",
-  item: "w-full text-left px-4 py-2 text-sm flex justify-between items-center focus:bg-gray-100 focus:outline-none",
+  item: "w-full text-left px-4 py-2 text-sm flex justify-between items-center focus:bg-gray-100 focus:outline-none text-black",
   header:
     "px-4 pt-2 pb-1 text-sm font-semibold text-gray-700 border-b border-gray-200",
   content: "px-4 pb-2 text-sm text-gray-600",
@@ -463,6 +470,8 @@ const Dropdown: React.FC<DropdownProps> = React.memo(
     renderItem,
     closeOnScroll = false,
     menuContainerClass,
+    triggerIconClass,
+    showTriggerIcon = true,
   }) => {
     const [open, setOpen] = useState(false);
     const [openPath, setOpenPath] = useState<number[]>([]);
@@ -704,6 +713,12 @@ const Dropdown: React.FC<DropdownProps> = React.memo(
           aria-expanded={open}
         >
           {label}
+          {showTriggerIcon &&
+            (open ? (
+              <LiaAngleUpSolid className={clsx("ml-2", triggerIconClass)} />
+            ) : (
+              <LiaAngleDownSolid className={clsx("ml-2", triggerIconClass)} />
+            ))}
         </button>
 
         {open && portalElement && createPortal(menuContent, portalElement)}

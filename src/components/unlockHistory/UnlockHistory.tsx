@@ -118,7 +118,7 @@ const UnlockHistory: React.FC<UnlockHistoryProps> = ({ userData }) => {
         <div className="grid lg:grid-cols-2 grid-cols-1 gap-2">
           <InfoCard
             title="ক্রেডিট"
-            value={100}
+            value={30}
             valueLabel="ক্রেডিট অবশিষ্ট"
             buttonText="কিনুন"
             className="my-2 w-full"
@@ -129,7 +129,7 @@ const UnlockHistory: React.FC<UnlockHistoryProps> = ({ userData }) => {
           />
           <InfoCard
             title="ক্রেডিট"
-            value={200}
+            value={10}
             valueLabel="ক্রেডিট অবশিষ্ট"
             buttonText="কিনুন"
             className="my-2 bg-blue-100 w-full"

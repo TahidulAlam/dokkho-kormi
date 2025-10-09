@@ -118,7 +118,7 @@ const RefarrelHistory: React.FC<RefarrelHistoryProps> = ({ userData }) => {
         <div className="grid lg:grid-cols-2 grid-cols-1 gap-2">
           <InfoCard
             title="ক্রেডিট"
-            value={45}
+            value={50}
             valueLabel="ক্রেডিট অবশিষ্ট"
             buttonText="কিনুন"
             className="my-2 w-full"
@@ -128,7 +128,7 @@ const RefarrelHistory: React.FC<RefarrelHistoryProps> = ({ userData }) => {
           />
           <InfoCard
             title="ক্রেডিট"
-            value={80}
+            value={50}
             valueLabel="ক্রেডিট অবশিষ্ট"
             buttonText="কিনুন"
             className="my-2 bg-blue-100 w-full"

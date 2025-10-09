@@ -127,7 +127,7 @@ const responsiveBehaviors: Record<
 
 const opacityLevels: Record<Exclude<OpacityLevel, "custom">, string> = {
   none: "opacity-0",
-  low: "opacity-30",
+  low: "opacity-20",
   medium: "opacity-50",
   high: "opacity-80",
   full: "opacity-100",
@@ -174,7 +174,7 @@ const Decoration: React.FC<DecorationProps> = ({
           width={width}
           height={height}
           priority
-          className="w-full h-auto object-contain max-w-[200px] sm:max-w-[300px] lg:max-w-none"
+          className="w-full h-auto object-contain max-w-[200px] sm:max-w-[300px] lg:max-w-none "
         />
       ) : (
         children
