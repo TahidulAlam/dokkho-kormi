@@ -31,9 +31,7 @@ export default function HeroSection({
 // onCtaClick,
 HeroSectionProps) {
   const [selectedPlace, setSelectedPlace] = useState("স্থান বাছাই করুন");
-  const [selectedWorkType, setSelectedWorkType] = useState(
-    "কাজের ধরণ বাছাই করুন"
-  );
+  const [selectedWorkType, setSelectedWorkType] = useState("কাজের ধরণ ");
   const router = useRouter();
 
   const handleSearch = () => {
@@ -106,13 +104,13 @@ HeroSectionProps) {
           <div className="grid grid-cols-2 lg:gap-5 gap-3.5 lg:mb-5 mb-3 ">
             <Dropdown
               label={selectedPlace}
-              labelClass="bg-white p-2 lg:w-[184px] w-[67px] flex justify-between text-gray-600 whitespace-nowrap gap-2 mb-1 overflow-hidden "
+              labelClass="bg-white p-2 lg:w-[184px] w-[120px] overflow-hidden whitespace-nowrap "
               menuItems={placeItems}
               position="bottom-center"
             />
             <Dropdown
               label={selectedWorkType}
-              labelClass="bg-white p-2 lg:w-[184px] w-[67px] flex justify-between text-gray-600 whitespace-nowrap gap-2 mb-1 overflow-hidden"
+              labelClass="bg-white p-2 lg:w-[184px] w-[120px] overflow-hidden whitespace-nowrap"
               menuItems={workTypeItems}
               position="bottom-center"
             />

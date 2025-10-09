@@ -14,7 +14,7 @@ const WhyJoinUs = () => {
         <div className="flex-1 lg:h-[448px] flex flex-col items-start justify-between">
           <div className="flex flex-col justify-between h-full p-4 lg:p-0">
             <Title className="font-bold text-gray-800 mb-5 lg:text-start mt-11">
-              কেন আমাদের সাথে থাকবেন
+              কেন আমাদের সাথেই থাকবেন
             </Title>
             <p className="text-md text-gray-600 mb-5 lg:text-start text-center">
               অভিজ্ঞতা, দক্ষতা ও আধুনিক কৌশলে প্রতিটি কাজ হয় পেশাদারিত্বের
@@ -22,7 +22,7 @@ const WhyJoinUs = () => {
               পরিচ্ছন্নতা থেকে শুরু করে মেরামত, স্থানান্তর, বিউটি কেয়ার ও
               স্বাস্থ্যসেবা পর্যন্ত।
             </p>
-            <ul className="list-none p-0 mb-5 h-full flex flex-col justify-between">
+            <ul className="list-none p-0 h-full flex flex-col justify-between gap-4">
               <li className="flex items-center gap-2 mb-2.5 text-md text-gray-600">
                 <div className="lg:w-12 lg:h-12 w-8 h-8 bg-strok rounded-full flex items-center justify-center">
                   <Image
@@ -77,13 +77,15 @@ const WhyJoinUs = () => {
               </li>
             </ul>
           </div>
-          <div>
-            <Button
-              onClick={() => router.push("/home/registration")}
-              variant="secondary"
-            >
-              রেজিস্ট্রেশন
-            </Button>
+          <div className="flex justify-center items-center lg:justify-start lg:items-start w-full my-8">
+            <div>
+              <Button
+                onClick={() => router.push("/home/registration")}
+                variant="secondary"
+              >
+                রেজিস্ট্রেশন
+              </Button>
+            </div>
           </div>
         </div>
         <div className="flex-1 relative ">

@@ -7,6 +7,7 @@ import { Eye, EyeOff, ArrowRight } from "lucide-react";
 import Container from "@/components/shared/container/Container";
 import Button from "@/components/shared/ui/button/Button";
 import Decoration from "@/components/shared/ui/decoration/Decoration";
+import Link from "next/link";
 
 interface FormData {
   fullName: string;
@@ -120,7 +121,7 @@ export default function RegistrationPage() {
           value={formData.fullName}
           onChange={handleChange}
           placeholder="আপনার নাম লিখুন"
-          className={`w-full px-4 py-3 text-sm border rounded-lg bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors ${
+          className={`w-full px-4 py-3 text-sm border rounded-lg bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors text-gray-800 ${
             errors.fullName
               ? "border-red-400 ring-2 ring-red-200"
               : "border-gray-300 hover:border-gray-400"
@@ -154,7 +155,7 @@ export default function RegistrationPage() {
           value={formData.email}
           onChange={handleChange}
           placeholder="আপনার ইমেইল লিখুন"
-          className={`w-full px-4 py-3 text-sm border rounded-lg bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors ${
+          className={`w-full px-4 py-3 text-sm border rounded-lg bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors text-gray-800 ${
             errors.email
               ? "border-red-400 ring-2 ring-red-200"
               : "border-gray-300 hover:border-gray-400"
@@ -189,7 +190,7 @@ export default function RegistrationPage() {
             value={formData.password}
             onChange={handleChange}
             placeholder="••••••••"
-            className={`w-full px-4 py-3 pr-12 text-sm border rounded-lg bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors ${
+            className={`w-full px-4 py-3 pr-12 text-sm border rounded-lg bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors text-gray-800 ${
               errors.password
                 ? "border-red-400 ring-2 ring-red-200"
                 : "border-gray-300 hover:border-gray-400"
@@ -305,26 +306,24 @@ export default function RegistrationPage() {
 
                 <div className="flex items-center justify-between pt-2">
                   {rememberMeField}
-                  <button
-                    type="button"
-                    onClick={() => alert("পাসওয়ার্ড রিসেট পেজে যাচ্ছেন...")}
+                  <Link
+                    href={"/home/verification"}
                     className="text-sm text-red-500 hover:text-red-600 font-medium transition-colors"
                   >
                     পাসওয়ার্ড ভুলে গেছেন?
-                  </button>
+                  </Link>
                 </div>
 
                 <div className="flex justify-between items-center">
                   <div>
                     <p className="text-center text-sm text-gray-600 pt-4 border-gray-100">
                       আগে থেকেই অ্যাকাউন্ট আছে?{" "}
-                      <button
-                        type="button"
-                        onClick={() => alert("লগইন পেজে যাচ্ছেন...")}
+                      <Link
+                        href={"/home/login"}
                         className="text-green-600 hover:text-green-700 font-semibold transition-colors focus:outline-none focus:underline"
                       >
                         লগইন করুন
-                      </button>
+                      </Link>
                     </p>
                   </div>
                   <div>
